@@ -42,6 +42,9 @@ buildPythonApplication {
     doCheck = false;
 
     makeWrapperArgs = [
-        ''--set LD_LIBRARY_PATH "$out/lib:${pkgs.gtk4-layer-shell}/lib:$LD_LIBRARY_PATH"''
+        "--prefix"
+        "LD_LIBRARY_PATH"
+        ":"
+        "${pkgs.gtk4-layer-shell}/lib"
     ];
 }
